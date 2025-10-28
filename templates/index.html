@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KI-WebApp</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <link rel="stylesheet" href="/static/css/predictions.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="nav-row" id="signs">
+        <a href="/animals" class="top-link" id="animals_link"
+          >Tiererkennung</a
+        >
+        <a href="/stickman" class="top-link" id="stickman">Zur Posenerkennung</a>
+      </div>
+
+      <h1>Schere · Stein · Papier</h1>
+      <p>Zeige Schere, Stein oder Papier vor der Kamera und drücke "Start".</p>
+
+      <div class="controls">
+        <button type="button" class="btn" id="start-button">Start</button>
+        <button type="button" class="btn" id="capture-button" disabled>
+          Erfassen
+        </button>
+      </div>
+
+      <!-- <div id="webcam-container"></div> -->
+
+      <div class="canvas-wrapper">
+        <canvas id="canvas"></canvas>
+      </div>
+
+      <div id="label-container" class="predictions">
+        <div class="label">Schere: 0%</div>
+        <div class="label">Stein: 0%</div>
+        <div class="label">Papier: 0%</div>
+        <div class="label">Nichts: 0%</div>
+      </div>
+
+      <div class="game-info">
+        <div id="status" class="status">Status: wartet auf Start</div>
+        <div id="result" class="result"></div>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2025 KI-WebApp Team — Made by❤️Anisa, Gleb und Daniel❤️</p>
+    </footer>
+
+    <!-- Load TF and Teachable Machine pose model for Schere/Stein/Papier -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/pose@0.8/dist/teachablemachine-pose.min.js"></script>
+    <script src="/static/js/main_script.js"></script>
+  </body>
+</html>

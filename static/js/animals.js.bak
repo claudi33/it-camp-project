@@ -1,0 +1,395 @@
+// Animal detection using Teachable Machine
+const MODEL_URL = "https://teachablemachine.withgoogle.com/models/dABMcxK9Q/";
+
+// Application state
+const state = {
+    model: null,
+    webcam: null,
+    labelContainer: null,
+    maxPredictions: 0,
+    isRunning: false
+};
+
+// Load the image model and setup the webcam
+async function init() {
+//   if (isRunning) return;
+
+//   try {
+//     // Update status
+//     document.querySelector(".status").textContent = "Status: loading model...";
+
+//     // Load the model and metadata
+//     const modelURL = URL + "model.json";
+//     const metadataURL = URL + "metadata.json";
+//     model = await tmImage.load(modelURL, metadataURL);
+//     maxPredictions = model.getTotalClasses();
+
+//     // Setup webcam
+//     const flip = true; // whether to flip the webcam
+//     webcam = new tmImage.Webcam(400, 400, flip); // width, height, flip
+
+//     document.querySelector(".status").textContent =
+//       "Status: requesting camera access...";
+//     await webcam.setup(); // request access to the webcam
+//     await webcam.play();
+
+//     // Start the webcam feed
+//     isRunning = true;
+//     document.querySelector(".status").textContent = "Status: running";
+//     document.getElementById("start-button").textContent = "Reset";
+//     window.requestAnimationFrame(loop);
+
+//     // Setup label container
+//     document.getElementById("webcam-container").appendChild(webcam.canvas);
+//     labelContainer = document.getElementById("label-container");
+//     labelContainer.innerHTML = ""; // Clear existing content
+
+//     for (let i = 0; i < maxPredictions; i++) {
+//       labelContainer.appendChild(document.createElement("div"));
+//     }
+//   } catch (error) {
+//     document.querySelector(".status").textContent =
+//       "Status: error - " + error.message;
+//     console.error("Error initializing camera:", error);
+//     resetApp();
+//   }
+// }
+
+// // Animation loop
+// async function loop() {
+//   if (!isRunning) return;
+
+//   webcam.update(); // update the webcam frame
+//   await predict();
+//   window.requestAnimationFrame(loop);
+// }
+
+// // Run prediction on the current webcam frame
+// async function predict() {
+//   if (!model || !webcam) return;
+
+//   try {
+//     // Get prediction from model
+//     const predictions = await model.predict(webcam.canvas);
+
+//     // Update UI with prediction results
+//     for (let i = 0; i < predictions.length; i++) {
+//       const classPrediction = `${predictions[i].className}: ${(
+//         predictions[i].probability * 100
+//       ).toFixed(1)}%`;
+//       labelContainer.childNodes[i].innerHTML = classPrediction;
+
+//       // Add highlight class if probability is high
+//       if (predictions[i].probability > 0.8) {
+//         labelContainer.childNodes[i].classList.add("highlight");
+//       } else {
+//         labelContainer.childNodes[i].classList.remove("highlight");
+//       }
+//     }
+//   } catch (error) {
+//     console.error("Error during prediction:", error);
+//   }
+// }
+
+// // Reset the application state
+// function resetApp() {
+//   isRunning = false;
+
+//   if (webcam) {
+//     webcam.stop();
+//   }
+
+//   document.getElementById("webcam-container").innerHTML = "";
+//   document.getElementById("label-container").innerHTML = "";
+//   document.getElementById("start-button").textContent = "Start";
+//   document.querySelector(".status").textContent = "Status: waiting to start";
+// }
+
+// // Event listener for the start button
+// document.getElementById("start-button").addEventListener("click", function () {
+//   if (isRunning) {
+//     resetApp();
+//   } else {
+//     init();
+//   }
+// });
+
+
+// const URL = "https://teachablemachine.withgoogle.com/models/fYd65Ft9M/";
+// let model = null;
+// let webcam = null;
+// let ctx = null;
+// let labelContainer = null;
+// let maxPredictions = 0;
+// let latestPrediction = null;
+
+// // Game state
+// let firstSign = null;
+// let secondSign = null;
+// let lastCaptureTime = 0;
+// const CAPTURE_GAP_MS = 1200; // minimum ms between automatic captures
+// const THRESHOLD = 0.9; // 90%
+
+// function normalizeClassName(name) {
+//   if (!name) return name;
+//   const n = name.toString().toLowerCase();
+//   if (n.includes("schere") || n.includes("sciss")) return "Schere";
+//   if (n.includes("stein") || n.includes("rock")) return "Stein";
+//   if (n.includes("papier") || n.includes("paper")) return "Papier";
+//   // fallback: capitalize first letter
+//   return name.charAt(0).toUpperCase() + name.slice(1);
+// }
+
+// function decideWinner(a, b) {
+//   // returns 'first', 'second' or 'tie'
+//   if (!a || !b) return null;
+//   if (a === b) return "tie";
+//   if (a === "Schere" && b === "Papier") return "first";
+//   if (a === "Papier" && b === "Stein") return "first";
+//   if (a === "Stein" && b === "Schere") return "first";
+//   return "second";
+// }
+
+// function updateStatus(text) {
+//   const status = document.getElementById("status");
+//   if (status) status.textContent = `Status: ${text}`;
+// }
+
+// function showResult(text) {
+//   const res = document.getElementById("result");
+//   if (res) res.innerHTML = text;
+// }
+
+// async function init() {
+//   if (typeof tmPose === "undefined" && typeof window.tmPose === "undefined") {
+//     alert(
+//       "Teachable Machine pose library not found. Make sure the CDN scripts are included."
+//     );
+//     return;
+//   }
+//   const tm = window.tmPose || tmPose;
+
+//   try {
+//     updateStatus("loading model...");
+//     const modelURL = URL + "model.json";
+//     const metadataURL = URL + "metadata.json";
+//     model = await tm.load(modelURL, metadataURL);
+//     maxPredictions = model.getTotalClasses();
+
+//     // Setup webcam
+//     const size = 320;
+//     const flip = true;
+//     webcam = new tm.Webcam(size, size, flip);
+//     await webcam.setup();
+//     await webcam.play();
+
+//     // Add webcam canvas to DOM (like animals.js)
+//     const webcamContainer = document.getElementById("webcam-container");
+//     if (webcamContainer && webcam.canvas) {
+//       webcamContainer.innerHTML = "";
+//       webcamContainer.appendChild(webcam.canvas);
+//     }
+
+//     // Canvas
+//     const canvas = document.getElementById("canvas");
+//     if (canvas) {
+//       canvas.width = size;
+//       canvas.height = size;
+//       ctx = canvas.getContext("2d");
+//     }
+
+//     // Labels
+//     labelContainer = document.getElementById("label-container");
+//     if (labelContainer) {
+//       labelContainer.innerHTML = "";
+//       for (let i = 0; i < maxPredictions; i++) {
+//         const div = document.createElement("div");
+//         div.className = "label";
+//         labelContainer.appendChild(div);
+//       }
+//     }
+
+//     // Attach button handlers
+//     const startBtn = document.getElementById("start-button");
+//     if (startBtn) startBtn.disabled = true; // already started
+//     const captureBtn = document.getElementById("capture-button");
+//     if (captureBtn) captureBtn.addEventListener("click", manualCapture);
+//     const resetBtn = document.getElementById("reset-button");
+//     if (resetBtn) resetBtn.addEventListener("click", resetGame);
+
+//     // *** Changes for Image Model Start/Reset Logic: Update status and button text ***
+//     isRunning = true;
+//     if (startBtn) startBtn.textContent = "Reset";
+    
+//     updateStatus("model ready — show a sign (Schere / Stein / Papier)");
+//     window.requestAnimationFrame(loop);
+//   } catch (err) {
+//     console.error("Init error:", err);
+//     updateStatus("initialization failed");
+//     alert("Initialization failed — see console for details.");
+//     // Ensure resetApp is called on error
+//     resetApp(); 
+//   }
+// }
+
+// async function loop() {
+//   if (!webcam) return;
+//   webcam.update();
+//   await predict();
+//   window.requestAnimationFrame(loop);
+// }
+
+// async function predict() {
+// // ... (predict function remains unchanged) ...
+// }
+
+// function manualCapture() {
+// // ... (manualCapture function remains unchanged) ...
+// }
+
+// function computeAndShowResult() {
+// // ... (computeAndShowResult function remains unchanged) ...
+// }
+
+// function resetGame() {
+// // ... (resetGame function remains unchanged) ...
+// }
+
+// function drawPose(pose) {
+// // ... (drawPose function remains unchanged) ...
+// }
+
+// // Track running state for button toggle
+// let isRunning = false;
+
+// // *** DELETED: startApp() function from original file ***
+// // *** DELETED: Old document.addEventListener("DOMContentLoaded") logic ***
+
+
+// function resetApp() {
+//   isRunning = false;
+//   // Stop webcam and remove its canvas from DOM
+//   if (webcam) {
+//     webcam.stop();
+//     // Remove webcam.canvas from webcam-container if present
+//     const webcamContainer = document.getElementById("webcam-container");
+//     if (
+//       webcamContainer &&
+//       webcam.canvas &&
+//       webcam.canvas.parentNode === webcamContainer
+//     ) {
+//       webcamContainer.removeChild(webcam.canvas);
+//     }
+//     webcam = null;
+//   }
+//   // Clear canvas
+//   const canvas = document.getElementById("canvas");
+//   if (canvas && ctx) {
+//     ctx.clearRect(0, 0, canvas.width, canvas.height);
+//   }
+//   // Clear webcam container (in case anything else is left)
+//   const webcamContainer = document.getElementById("webcam-container");
+//   if (webcamContainer) webcamContainer.innerHTML = "";
+//   // Reset state
+//   firstSign = null;
+//   secondSign = null;
+//   latestPrediction = null;
+//   lastCaptureTime = 0;
+//   updateStatus("Status: waiting to start");
+//   showResult("");
+//   // Reset button
+//   const startBtn = document.getElementById("start-button");
+//   if (startBtn) startBtn.textContent = "Start"; // Set button text back to 'Start'
+// }
+
+
+// // *** NEW: Single Event Listener using the Image Model's simple logic ***
+
+// // Event listener for the start button
+// document.addEventListener("DOMContentLoaded", () => {
+//     const startBtn = document.getElementById("start-button");
+//     if (startBtn) {
+//         startBtn.textContent = "Start";
+//         startBtn.addEventListener("click", function () {
+//             if (isRunning) {
+//                 resetApp();
+//             } else {
+//                 // Call init() directly, which now sets isRunning = true and changes text to "Reset"
+//                 init(); 
+//             }
+//         });
+//     }
+// });
+
+
+let model, webcam, labelContainer, maxPredictions;
+let isRunning = false;
+    // More API functions here:
+    // https://github.com/googlecreativelab/teachablemachine-community/tree/master/libraries/image
+
+    // Animal detection using Teachable Machine
+const MODEL_URL = "https://teachablemachine.withgoogle.com/models/dABMcxK9Q/";
+
+// Application state
+const state = {
+    model: null,
+    webcam: null,
+    labelContainer: null,
+    maxPredictions: 0,
+    isRunning: false
+};
+
+// Load the image model and setup the webcam
+async function init() {
+    if (state.isRunning) {
+        resetApp();
+        return;
+    }
+
+    try {
+        // Update status
+        updateStatus("loading model...");
+
+        // Load the model and metadata
+        const modelURL = MODEL_URL + "model.json";
+        const metadataURL = MODEL_URL + "metadata.json";
+
+        // load the model and metadata
+        // Refer to tmImage.loadFromFiles() in the API to support files from a file picker
+        // or files from your local hard drive
+        // Note: the pose library adds "tmImage" object to your window (window.tmImage)
+        model = await tmImage.load(modelURL, metadataURL);
+        maxPredictions = model.getTotalClasses();
+
+        // Convenience function to setup a webcam
+        const flip = true; // whether to flip the webcam
+        webcam = new tmImage.Webcam(200, 200, flip); // width, height, flip
+        await webcam.setup(); // request access to the webcam
+        await webcam.play();
+        window.requestAnimationFrame(loop);
+
+        // append elements to the DOM
+        document.getElementById("webcam-container").appendChild(webcam.canvas);
+        labelContainer = document.getElementById("label-container");
+        for (let i = 0; i < maxPredictions; i++) { // and class labels
+            labelContainer.appendChild(document.createElement("div"));
+        }
+    }
+
+    async function loop() {
+        webcam.update(); // update the webcam frame
+        await predict();
+        window.requestAnimationFrame(loop);
+    }
+
+    // run the webcam image through the image model
+    async function predict() {
+        // predict can take in an image, video or canvas html element
+        const prediction = await model.predict(webcam.canvas);
+        for (let i = 0; i < maxPredictions; i++) {
+            const classPrediction =
+                prediction[i].className + ": " + prediction[i].probability.toFixed(2);
+            labelContainer.childNodes[i].innerHTML = classPrediction;
+        }
+    }
+</script>

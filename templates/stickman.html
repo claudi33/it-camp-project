@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KI-WebApp - Posen</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <link rel="stylesheet" href="/static/css/webcam.css" />
+    <link rel="stylesheet" href="/static/css/predictions.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="nav-row" id="signs">
+        <a href="/main" class="top-link">Zurück zur Startseite</a>
+        <a href="/animals" class="top-link">Tiererkennung</a>
+      </div>
+
+      <h1>Posen Erkennung</h1>
+      <p>Stelle dich vor die Kamera und probiere verschiedene Posen aus!</p>
+
+      <div class="controls">
+        <button type="button" class="btn" id="start-button">Start</button>
+        <button type="button" class="btn" id="record-button" disabled>
+          Video machen
+        </button>
+        <button type="button" class="btn" id="capture-button" disabled>
+          Photo machen
+        </button>
+      </div>
+
+      <div id="webcam-container">
+        <video id="webcam" autoplay style="display: none"></video>
+        <canvas id="output" style="max-width: 100%; height: auto"></canvas>
+      </div>
+
+      <div id="poseGuide" class="pose-guide">
+        <h3>Verfügbare Posen</h3>
+        <ul>
+          <li>
+            <span class="emoji">🧍</span> Stehend - Einfach stehen bleiben
+          </li>
+          <li>
+            <span class="emoji">🙌</span> Hände hoch - Hände über den Kopf heben
+          </li>
+          <li>
+            <span class="emoji">🦅</span> T-Pose - Arme seitlich ausstrecken
+          </li>
+          <li><span class="emoji">🌟</span> Arme weit - Arme ausbreiten</li>
+          <li>
+            <span class="emoji">👋</span> Winken - Hand über Schulter bewegen
+          </li>
+          <li>
+            <span class="emoji">👏</span> Klatschen - Hände zusammenführen
+          </li>
+          <li>
+            <span class="emoji">👥</span> Mehrere - Weitere Personen ins Bild
+          </li>
+        </ul>
+      </div>
+
+      <div class="game-info">
+        <div id="status" class="status">Status: wartet auf Start</div>
+        <div id="label-container" class="predictions">
+          <div class="label">Schere: 0%</div>
+          <div class="label">Stein: 0%</div>
+          <div class="label">Papier: 0%</div>
+          <div class="label">Nichts: 0%</div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2025 KI-WebApp Team — Made by❤️Anisa, Gleb und Daniel❤️</p>
+    </footer>
+
+    <!-- Load TF.js and PoseNet -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/posenet"></script>
+    <script src="/static/js/posen.js"></script>
+  </body>
+</html>

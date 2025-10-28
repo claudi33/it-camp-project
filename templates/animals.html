@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KI-WebApp</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="nav-row" id="signs">
+        <a href="/main" class="top-link">Zurück zur Startseite</a>
+        <a href="/stickman" class="top-link">Zu Posen</a>
+      </div>
+
+      <h1>KI-WebApp</h1>
+      <p>Klicke auf "Start", um das Programm zu laden!</p>
+
+      <div class="controls">
+        <button type="button" class="btn" id="start-button">Start</button>
+      </div>
+
+      <div style="margin-top: 1rem; text-align: center">
+        <div id="webcam-container"></div>
+      </div>
+
+      <div
+        id="label-container"
+        style="margin-top: 1rem; text-align: center"
+      ></div>
+
+      <div class="game-info">
+        <div id="status" class="status">Status: wartet auf Start</div>
+        <div id="result" class="result"></div>
+      </div>
+    </div>
+
+    <!-- Load required scripts for Teachable Machine image model -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    <!-- Load our animal detection script -->
+    <script src="/static/js/animals.js"></script>
+  </body>
+</html>
